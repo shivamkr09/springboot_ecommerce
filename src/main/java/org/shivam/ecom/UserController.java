@@ -23,7 +23,6 @@ public class UserController {
 
     @PostMapping
     public ResponseEntity<String> addUser(@RequestBody User user) {
-        user.setId(nextId++);
         userService.createUser(user);
         return ResponseEntity.status(HttpStatus.CREATED).body("User created");
     }
@@ -49,4 +48,14 @@ public class UserController {
         }
         return ResponseEntity.notFound().build();
     }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<String> deleteUser(@PathVariable Long id) {
+        boolean deleted = userService.deleteUser(id);
+        if(deleted) {
+            return ResponseEntity.ok("User deleted successfully");
+        }
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body("User not found");
+    }
+
 }
